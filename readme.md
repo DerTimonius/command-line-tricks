@@ -65,9 +65,18 @@ done
 
 ## Easily get a PID with `pgrep`
 
-Programs crash and can become unresponsive, but they can be terminated with `kill -9 <PID>`. But how do you get the PID?
+Programs crash and can become unresponsive, but they can be terminated with `kill -9 <PID>`. But how do you get the process ID (or PID)?
+
+The easiest option would be to use `pgrep` (in this case to get the PID of the running wezterm terminal): 
 
 One way would be to run the following (which I ran to get the PID of the running wezterm terminal):
+
+```sh
+pgrep wezterm
+# 1586
+```
+
+There is also another option: combining `ps` with `grep`. `ps` offers a snapshot of currently running processes, but it's showing all running processes. Therefore we have to filter the list by piping the output to `grep`: 
 
 ```sh
 ps ax | grep wezterm
@@ -75,15 +84,20 @@ ps ax | grep wezterm
 # 6367 s006  S+     0:00.00 grep wezterm
 ```
 
-While this does show the PID, it also shows more information than needed and also the PID of the `grep` command we are using. An easier way that only returns the PId would be `pgrep`: 
+While this does show the PID, it also shows more information than needed and also the PID of the `grep` command we are using. So a common pattern you see a lot is the following, to remove the `grep` process:
 
 ```sh
-pgrep wezterm
-# 1586
+ps ax | grep wezterm | grep -E grep
+# 1586   ??  S      0:06.03 /Applications/WezTerm.app/Contents/MacOS/wezterm-gui
 ```
 
-This could the be piped to `kill` to terminate the program. Or you could use `pkill` which pretty much does that for you:
+
+## Kill a process by name
+
+Similar to `pgrep` you can use the process name as an argument for `pkill` and kill all processes of that name.
 
 ```sh
 pkill wezterm
 ```
+
+But be careful, you might kill more processes than you initially intended!
