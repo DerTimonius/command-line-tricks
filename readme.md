@@ -62,3 +62,19 @@ for file in $(find . -type f -depth 1 | egrep "\.(css|js|eot|svg|ttf)$") ; do
   gzip -c --best $file > gzipped/$file
 done
 ```
+
+## run commands when changing directories
+
+Let's say you want to run certain commands when changing from a directory into another. The first thing you might want to do is to run `ls`, especially when searching a specific file. With the `chpwd` hook, you can specify which commands should run when switching directories.
+
+Add this to your `.zshrc`:
+
+```sh
+chpwd() {
+    ls
+}
+```
+
+You can add any code you want to be executed in the `chpwd` hook, even multiple commands. But it's not possible to specify multiple different hooks, you would have to add all the commands into the same hook.
+
+This does not work in `bash`.
